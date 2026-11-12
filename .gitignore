@@ -23,6 +23,9 @@ milestone/*.synctex.gz
 # macOS
 .DS_Store
 
+# Scratch files
+milestone/_test.*
+
 # run logs and live queue status: local only
 *.log
 results/final/STATUS.md
