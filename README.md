@@ -13,6 +13,16 @@ Ethan Katz, Evelyn Song, Colin McKhann.
 - `code/run_extrap.sh`, `code/run_extrap_resid.sh` – extrapolation (train L<=11, test L=12), plain and residual-on-L.
 - `code/make_figures.py` – summary table, LaTeX tables, figures.
 - `milestone/` – milestone report (LaTeX + PDF). `figures/`, `results/` – outputs.
+- Final experiments (hybrid with the Hepp bound, physics features, extrapolation incl. L = 13):
+  see `code/README.md`; results in `results/final/REPORT.md`.
+
+## Final experiments
+```bash
+python code/dataset_final.py      # features for L=3..12 + 50k sample of L=13
+python code/baselines_final.py    # ridge baselines
+python code/run_final.py          # all configs, resumable
+python code/report_final.py       # results/final/REPORT.md + figures/final/
+```
 
 ## Reproduce
 ```bash

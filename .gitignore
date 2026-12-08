@@ -26,6 +26,14 @@ milestone/*.synctex.gz
 # Scratch files
 milestone/_test.*
 
+# Final experiments: per-run JSONs hold test predictions (hundreds of MB); keep only
+# the generated REPORT.md / summary.csv. Re-create with code/run_final.py.
+results/final/runs/
+results/final/baselines.json
+results/final/meta.csv
+results/final/queue.log
+results/final_smoke/
+
 # run logs and live queue status: local only
 *.log
 results/final/STATUS.md
