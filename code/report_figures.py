@@ -164,7 +164,11 @@ def breakdown(run, M) -> list[str]:
     d = M.loc[tp["uid"]].copy()
     d["rel"] = np.abs(np.expm1(np.array(tp["pred"]) - np.array(tp["y"])))
     d["aut_bin"] = pd.cut(d.aut, [0, 1, 2, 4, 8, 1e9], labels=["1", "2", "3-4", "5-8", ">8"])
+    one, many = d[d.aut == 1].rel.mean() * 100, d[d.aut > 8].rel.mean() * 100
     out = [f"\n### Breakdown: {run.split}, {run.model}, {run.label}, seed {run.seed}\n",
+           f"For this run, the mean error is {d.rel.mean()*100:.2f}% over {len(d)} test "
+           f"graphs. Graphs with one automorphism have {one:.2f}% error, and graphs with more "
+           f"than eight have {many:.2f}%, so we can compare how symmetry affects each model.\n",
            "| subset | value | n | mrel % |", "|---|---|---|---|"]
     for col, name in [("L", "loops"), ("planar", "planar"), ("n3cut", "#3-vertex cuts"),
                       ("aut_bin", "automorphisms")]:
@@ -172,7 +176,7 @@ def breakdown(run, M) -> list[str]:
         for v, g in d.groupby(key, observed=True):
             out.append(f"| {name} | {v}{'+' if col == 'n3cut' and v == 3 else ''} | {len(g)} | "
                        f"{g.rel.mean()*100:.2f} |")
-    out += ["\nWorst 10 graphs (uid indexes `load_final()`):\n",
+    out += ["\nThe ten graphs with the largest relative error are listed below.\n",
             "| uid | L | planar | #3-cuts | automorphisms | rel err % |", "|---|---|---|---|---|---|"]
     for uid, r in d.nlargest(10, "rel").iterrows():
         out.append(f"| {uid} | {r.L} | {r.planar} | {r.n3cut} | {r.aut} | {r.rel*100:.1f} |")

@@ -1,27 +1,24 @@
 # code/
 
-Everything that builds data, trains models and makes tables/figures.
+This folder holds everything that builds the data, trains the models and makes the tables and figures. The files fall into two groups, which are the milestone pipeline and the final experiments.
 
 ## Milestone pipeline
-- `data.py` – parse the Balduf & Shaban files into PyG graphs; cycle / LapPE / RWSE node
-  features; grouped (by period value) splits.
-- `models.py` – shared GNN (GCN, GraphSAGE, GIN, GINE with edge features; several pooling choices;
-  optional graph-level inputs concatenated after pooling).
-- `train.py` – train one (model, features) config; `metrics()` is used everywhere.
-- `baselines.py` – milestone linear baselines.
-- `run_grid.sh`, `run_extra.sh`, `run_extrap.sh`, `run_extrap_resid.sh` – milestone sweeps.
-- `make_figures.py` – milestone tables and figures.
-- `download_data.sh` – fetch the raw data (L = 3..13) from Borealis.
+
+- `data.py` parses the Balduf and Shaban files into PyG graphs, computes cycle, LapPE and RWSE node features, and builds splits grouped by period value.
+- `models.py` defines the shared GNN, which supports GCN, GraphSAGE, GIN and GINE with edge features, several pooling choices, and optional graph-level inputs concatenated after pooling.
+- `train.py` trains one (model, features) configuration, and its `metrics()` function is used everywhere.
+- `baselines.py` runs the milestone linear baselines.
+- `run_grid.sh`, `run_extra.sh`, `run_extrap.sh` and `run_extrap_resid.sh` run the milestone sweeps.
+- `make_figures.py` builds the milestone tables and figures.
+- `download_data.sh` fetches the raw data (L = 3 to 13) from Borealis.
 
 ## Final experiments
-- `physics_features.py` – effective resistance (node block + edge feature), 3-/4-vertex-cut
-  participation, and parsing of the graph-level invariants shipped in the files.
-- `dataset_final.py` – all features for L = 3..12 plus a 50k random sample of L = 13
-  (test only); caches `data/processed/final_L*.pt`; split specs `grouped` and `exA-B`.
-- `experiment.py` – train/evaluate one config (features, edge features, graph-level inputs,
-  Hepp hybrid residual, per-L feature normalisation, pooling, split).
-- `run_final.py` – resumable priority queue of all configs (analyses A hybrid, B physics
-  features, C extrapolation); writes `results/final/runs/`.
-- `baselines_final.py` – ridge baselines (L, cheap invariants, Hepp, Martin) on every split.
-- `report_final.py` – builds `results/final/REPORT.md` + `summary.csv`.
-- `report_figures.py` – figures in `figures/final/` and per-subset breakdowns (used by the report).
+
+- `physics_features.py` computes the effective resistance (as a node block and as an edge feature) and the 3- and 4-vertex-cut participation, and parses the graph-level invariants that come with the data files.
+- `dataset_final.py` builds all features for L = 3 to 12 plus a 50k random sample of L = 13 (used only for testing), caches them in `data/processed/final_L*.pt`, and defines the `grouped` and `exA-B` split specs.
+- `experiment.py` trains and evaluates one configuration, which covers features, edge features, graph-level inputs, the Hepp hybrid residual, per-L feature normalization, pooling and split.
+- `run_final.py` is a resumable priority queue of all configurations for analyses A (hybrid), B (physics features) and C (extrapolation), and it writes `results/final/runs/`.
+- `baselines_final.py` runs the ridge baselines (L, cheap invariants, Hepp and Martin) on every split.
+- `report_final.py` builds `results/final/REPORT.md` and `summary.csv` from the runs.
+- `report_text.py` holds the prose of the report, which reads its numbers from the same summary as the tables.
+- `report_figures.py` makes the figures in `figures/final/` and the per-subset breakdowns used by the report.

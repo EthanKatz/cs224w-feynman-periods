@@ -2,21 +2,26 @@
 
 Ethan Katz, Evelyn Song, Colin McKhann.
 
+This project asks whether a graph neural network can predict the Feynman period of a primitive phi^4 graph, which is an integral that takes hours of CPU time per graph at high loop order. We train GNNs in PyG on the periods computed by Balduf and Shaban (doi:10.5683/SP3/NLEDGH), compare them against linear baselines, and test how well they extrapolate to larger loop orders. The final results, including a hybrid with the Hepp bound that reaches 0.02% mean relative error on the grouped split, are in [results/final/REPORT.md](results/final/REPORT.md).
+
 ## Layout
-- `code/data.py` – parse the Balduf & Shaban dataset (doi:10.5683/SP3/NLEDGH) into PyG `Data`
-  objects with structural node features; grouped (leakage-free) train/val/test splits.
-- `code/models.py` – shared GCN / GraphSAGE / GIN graph-regression model.
-- `code/train.py` – train + evaluate one (model, node-feature) configuration.
-- `code/baselines.py` – non-GNN baselines (linear on L, ridge on cycle counts, Hepp-bound reference).
-- `code/run_grid.sh` – main grid (3 models x 8 feature sets x 2 seeds).
-- `code/run_extra.sh` – random-permutation labels + no-BatchNorm constant controls (overwrites the diverged const runs).
-- `code/run_extrap.sh`, `code/run_extrap_resid.sh` – extrapolation (train L<=11, test L=12), plain and residual-on-L.
-- `code/make_figures.py` – summary table, LaTeX tables, figures.
-- `milestone/` – milestone report (LaTeX + PDF). `figures/`, `results/` – outputs.
-- Final experiments (hybrid with the Hepp bound, physics features, extrapolation incl. L = 13):
-  see `code/README.md`; results in `results/final/REPORT.md`.
+
+The milestone pipeline lives in `code/`, and the main files are listed below.
+
+- `code/data.py` parses the dataset into PyG `Data` objects with structural node features and builds grouped (leakage-free) train, validation and test splits.
+- `code/models.py` defines the shared GCN, GraphSAGE and GIN graph-regression model.
+- `code/train.py` trains and evaluates one (model, node feature) configuration.
+- `code/baselines.py` runs the non-GNN baselines, which are a linear fit on L, ridge on cycle counts and the Hepp bound.
+- `code/run_grid.sh` runs the main grid of 3 models, 8 feature sets and 2 seeds.
+- `code/run_extra.sh` runs the random-permutation label control and the constant-feature control without BatchNorm, which replaces the diverged constant runs.
+- `code/run_extrap.sh` and `code/run_extrap_resid.sh` run the extrapolation tests (train on L <= 11, test on L = 12), once plain and once as a residual on L.
+- `code/make_figures.py` builds the summary table, the LaTeX tables and the figures.
+- `milestone/` holds the milestone report (LaTeX and PDF), and `figures/` and `results/` hold the outputs.
+
+The final experiments add the hybrid with the Hepp bound, physics-inspired features and extrapolation up to L = 13. Their files are described in [code/README.md](code/README.md), and their results are in [results/final/REPORT.md](results/final/REPORT.md).
 
 ## Final experiments
+
 ```bash
 python code/dataset_final.py      # features for L=3..12 + 50k sample of L=13
 python code/baselines_final.py    # ridge baselines
@@ -25,6 +30,7 @@ python code/report_final.py       # results/final/REPORT.md + figures/final/
 ```
 
 ## Reproduce
+
 ```bash
 pip install -r requirements.txt   # python 3.12
 mkdir -p data/raw   # then download periods_03..12 + README from Borealis (see download_data.sh)
