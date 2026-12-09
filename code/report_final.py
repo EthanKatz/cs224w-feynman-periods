@@ -118,8 +118,8 @@ def baseline_table(bl, splits) -> list[str]:
 
 
 def headline(s, bl) -> list[str]:
-    out = ["## Headline numbers\n", "Best config per split by mean test mrel over seeds "
-           "(selection on test is for orientation only; the tables give every config).\n",
+    out = ["## Headline numbers\n", "Best config per split by mean val mrel over seeds "
+           "(selected on validation, never on test; the tables give every config).\n",
            "| split | best GNN (no Hepp) | mrel % | best hybrid (uses Hepp) | mrel % | "
            "Hepp+L ridge % |", "|---|---|---|---|---|---|"]
     for sp in SPLIT_NAMES:
@@ -130,7 +130,7 @@ def headline(s, bl) -> list[str]:
         cells = []
         for part in [t[~uses], t[uses]]:
             if len(part):
-                b = part.loc[part.mrel.idxmin()]
+                b = part.loc[part.val.idxmin()]          # pick on val, report test
                 cells += [f"{b.model}: {b.label}", fmt(b)]
             else:
                 cells += ["-", "-"]

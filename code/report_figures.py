@@ -137,10 +137,12 @@ def best_run(df, split, hepp: bool):
     t = df[(df.split == split) & (uses == hepp)]
     if not len(t):
         return None
-    g = t.groupby("label").test_mrel.mean()
-    lab = g.idxmin()
-    t = t[t.label == lab]
-    return t.loc[t.test_mrel.idxmin()] if len(t) else None
+    # config and seed both picked on val mrel, never on test
+    # group by (model, label) so sage and gin runs of one label are not pooled
+    g = t.groupby(["model", "label"]).val_mrel.mean()
+    model, lab = g.idxmin()
+    t = t[(t.model == model) & (t.label == lab)]
+    return t.loc[t.val_mrel.idxmin()] if len(t) else None
 
 
 def fig_scatter(run, tag):

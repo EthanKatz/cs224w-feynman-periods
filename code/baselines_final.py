@@ -9,6 +9,9 @@ Linear / ridge models on graph-level inputs (standardised on the train set):
   L+martin       + log Martin invariants (expensive)
   L+hepp+phys+martin
 
+The ridge strength alpha is picked per (split, kind) from ALPHAS by val MAE of log P,
+as a near-zero alpha lets the phys columns blow up when extrapolating.
+
 Writes results/final/baselines.json (metrics + test predictions with uids).
 """
 from __future__ import annotations
@@ -28,6 +31,7 @@ from train import metrics  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SPLITS = ["grouped", "ex10-11", "ex10-12", "ex11-12", "ex12-13"]
 KINDS = ["L", "L+phys", "L+hepp", "L+hepp+phys", "L+martin", "L+hepp+phys+martin"]
+ALPHAS = [1e-3, 1e-2, 1e-1, 1.0, 10.0, 100.0]
 
 
 def design(data, idx, kind, grouped):
@@ -46,19 +50,24 @@ def main():
     loops = np.array([int(d.loops) for d in data])
     out = {}
     for split in SPLITS:
-        tr, _, te = make_split(data, split)
+        tr, va, te = make_split(data, split)
         grouped = split == "grouped"
         for kind in KINDS:
-            Xtr, Xte = design(data, tr, kind, grouped), design(data, te, kind, grouped)
+            Xtr, Xva, Xte = (design(data, ix, kind, grouped) for ix in (tr, va, te))
             nL = baseline_design(data, tr[:1], "L", grouped).shape[1]  # L columns stay raw
             mu, sd = Xtr[:, nL:].mean(0), Xtr[:, nL:].std(0) + 1e-9
-            Xtr[:, nL:], Xte[:, nL:] = (Xtr[:, nL:] - mu) / sd, (Xte[:, nL:] - mu) / sd
-            model = Ridge(alpha=1e-3, fit_intercept=False).fit(Xtr, y[tr])
+            for X in (Xtr, Xva, Xte):
+                X[:, nL:] = (X[:, nL:] - mu) / sd
+            # alpha picked on val mae(log P), never on test
+            fits = [Ridge(alpha=a, fit_intercept=False).fit(Xtr, y[tr]) for a in ALPHAS]
+            val_mae = [np.abs(f.predict(Xva) - y[va]).mean() for f in fits]
+            k = int(np.argmin(val_mae))
+            model, alpha = fits[k], ALPHAS[k]
             pred = model.predict(Xte)
             m = metrics(pred, y[te], loops[te])
-            out[f"{split}|{kind}"] = {"test": m, "test_pred": {
+            out[f"{split}|{kind}"] = {"test": m, "alpha": alpha, "test_pred": {
                 "pred": pred.round(6).tolist(), "uid": te.tolist()}}
-            print(f"{split:8s} {kind:20s} mrel={m['mrel']*100:7.3f}% r2_within={m['r2_within']:.4f}",
+            print(f"{split:8s} {kind:20s} alpha={alpha:g} mrel={m['mrel']*100:7.3f}% r2_within={m['r2_within']:.4f}",
                   flush=True)
     os.makedirs(os.path.join(ROOT, "results", "final"), exist_ok=True)
     with open(os.path.join(ROOT, "results", "final", "baselines.json"), "w") as fh:
