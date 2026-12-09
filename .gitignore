@@ -37,3 +37,6 @@ results/final_smoke/
 # run logs and live queue status: local only
 *.log
 results/final/STATUS.md
+
+# Private notes, handoff and scratch (own private repo)
+/local/
