@@ -9,7 +9,7 @@ In Colab, open the notebook (File > Upload, or from GitHub) and choose Runtime >
 
 | mode | data | seeds / epochs | time |
 |---|---|---|---|
-| `QUICK=True` | L<=11, grouped, 9->10, 10->11 | 1 / 40 | ~5 min on Colab |
+| `QUICK=True` | L<=11, grouped, 9->10, 10->11 | 3 / 40 | ~7 min on a laptop CPU, ~10-15 min on Colab |
 | `QUICK=False` | L<=12 + 50k sample of L=13, grouped, 10->11, 11->12, 12->13 | 5 / 50 | feature building ~20-30 min, training ~2-3 h (GPU) |
 
 For local use, set `FEYNMAN_RAW` to a folder that already has the raw files to skip the download, and `FEYNMAN_PROC` for the feature cache.
