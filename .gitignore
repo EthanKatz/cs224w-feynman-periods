@@ -8,9 +8,6 @@ __pycache__/
 # Data: too large for GitHub; re-download with code/download_data.sh
 data/
 
-# Course handouts (not ours to redistribute)
-CS 224W Course Project 2026.docx.pdf
-Project grading rubric.pdf
 
 # LaTeX build artifacts
 milestone/*.aux
