@@ -50,6 +50,7 @@ def pick(s, split, model, c):
 
 
 def save(fig, name) -> str:
+    name = name.replace("-", "_")  # snake_case file names (split ids look like ex11-12)
     os.makedirs(FIG, exist_ok=True)
     for ext in ["png", "pdf"]:
         fig.savefig(os.path.join(FIG, f"{name}.{ext}"), bbox_inches="tight", dpi=200)

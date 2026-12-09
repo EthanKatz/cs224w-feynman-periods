@@ -243,7 +243,7 @@ The ten graphs with the largest relative error are listed below.
 | 13317 | 12 | 0 | 4 | 32 | 0.2 |
 | 19 | 7 | 0 | 0 | 16 | 0.2 |
 | 13310 | 12 | 0 | 4 | 32 | 0.1 |
-![scatter_ex11-12_gnn](../../figures/final/scatter_ex11-12_gnn.png)
+![scatter_ex11_12_gnn](../../figures/final/scatter_ex11-12_gnn.png)
 
 ### Breakdown: ex11-12, sage, BASE, resid=L, norm=perL, pool=mean+logn, seed 1
 
@@ -278,7 +278,7 @@ The ten graphs with the largest relative error are listed below.
 | 21156 | 12 | 0 | 0 | 4 | 55.1 |
 | 29141 | 12 | 0 | 0 | 48 | 55.0 |
 | 16332 | 12 | 0 | 0 | 32 | 54.8 |
-![scatter_ex12-13_hybrid](../../figures/final/scatter_ex12-13_hybrid.png)
+![scatter_ex12_13_hybrid](../../figures/final/scatter_ex12-13_hybrid.png)
 
 ### Breakdown: ex12-13, sage, BASE+res+cut, resid=hepp, g=phys, norm=perL, seed 0
 
