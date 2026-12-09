@@ -23,22 +23,26 @@ The final experiments add the hybrid with the Hepp bound, physics-inspired featu
 ## Final experiments
 
 ```bash
-python code/dataset_final.py      # features for L=3..12 + 50k sample of L=13
-python code/baselines_final.py    # ridge baselines
-python code/run_final.py          # all configs, resumable
-python code/report_final.py       # results/final/REPORT.md + figures/final/
+uv run python code/dataset_final.py      # features for L=3..12 + 50k sample of L=13
+uv run python code/baselines_final.py    # ridge baselines
+uv run python code/run_final.py          # all configs, resumable
+uv run python code/report_final.py       # results/final/REPORT.md + figures/final/
 ```
 
 ## Reproduce
 
 ```bash
-pip install -r requirements.txt   # python 3.12
+uv sync   # python >=3.13; builds ./.venv from pyproject.toml + uv.lock
 mkdir -p data/raw   # then download periods_03..12 + README from Borealis (see download_data.sh)
 bash code/download_data.sh
-python code/data.py          # builds data/processed cache
-python code/baselines.py
+uv run python code/data.py          # builds data/processed cache
+uv run python code/baselines.py
 bash code/run_grid.sh
 bash code/run_extra.sh && bash code/run_extrap.sh && bash code/run_extrap_resid.sh
-python code/make_figures.py
+uv run python code/make_figures.py
 cd milestone && tectonic milestone.tex
 ```
+
+The `.sh` scripts call `python`; run them as `uv run bash code/run_grid.sh` so they use `.venv`. The Colab notebook installs its own packages and does not need `pyproject.toml` or a requirements file.
+
+Folders: `code/`, `colab/`, `figures/`, `milestone/`, `results/` each have a README. `cs_224w_project_proposal.pdf` is the original proposal. `local/` is private and not in this repo.
