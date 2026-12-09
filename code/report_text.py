@@ -26,9 +26,18 @@ EX_LOGN = cfg(featnorm="perL", pool="mean+logn")
 EX_HYB = cfg(FULL, "hepp", "phys", featnorm="perL")
 
 
+REPO = "https://github.com/EthanKatz/cs224w-feynman-periods"
+COLAB = ("https://colab.research.google.com/github/EthanKatz/cs224w-feynman-periods"
+         "/blob/main/colab/feynman_periods_gnn.ipynb")
+DATA = "https://doi.org/10.5683/SP3/NLEDGH"
+
+
 def intro(n_runs: int) -> list[str]:
     return [
         "# Final experiments: results\n",
+        f"Colab: [{COLAB}]({COLAB})  \n"
+        f"Code: [{REPO}]({REPO})  \n"
+        f"Data: [{DATA}]({DATA})\n",
         "Quantum field theory relies on Feynman periods, which are hard integrals that take "
         "hours of CPU time per graph at high loop order. Central to this project is the "
         "question of whether a graph neural network (GNN) can predict the period P(G) of a "

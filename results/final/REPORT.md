@@ -1,5 +1,9 @@
 # Final experiments: results
 
+Colab: [https://colab.research.google.com/github/EthanKatz/cs224w-feynman-periods/blob/main/colab/feynman_periods_gnn.ipynb](https://colab.research.google.com/github/EthanKatz/cs224w-feynman-periods/blob/main/colab/feynman_periods_gnn.ipynb)  
+Code: [https://github.com/EthanKatz/cs224w-feynman-periods](https://github.com/EthanKatz/cs224w-feynman-periods)  
+Data: [https://doi.org/10.5683/SP3/NLEDGH](https://doi.org/10.5683/SP3/NLEDGH)
+
 Quantum field theory relies on Feynman periods, which are hard integrals that take hours of CPU time per graph at high loop order. Central to this project is the question of whether a graph neural network (GNN) can predict the period P(G) of a primitive phi^4 graph from the graph alone, using the roughly 850k periods computed by Balduf and Shaban (doi:10.5683/SP3/NLEDGH) for graphs with up to 13 loops.
 
 We measure error with the mean relative error of the period,
@@ -243,7 +247,7 @@ The ten graphs with the largest relative error are listed below.
 | 13317 | 12 | 0 | 4 | 32 | 0.2 |
 | 19 | 7 | 0 | 0 | 16 | 0.2 |
 | 13310 | 12 | 0 | 4 | 32 | 0.1 |
-![scatter_ex11_12_gnn](../../figures/final/scatter_ex11-12_gnn.png)
+![scatter_ex11_12_gnn](../../figures/final/scatter_ex11_12_gnn.png)
 
 ### Breakdown: ex11-12, sage, BASE, resid=L, norm=perL, pool=mean+logn, seed 1
 
@@ -278,7 +282,7 @@ The ten graphs with the largest relative error are listed below.
 | 21156 | 12 | 0 | 0 | 4 | 55.1 |
 | 29141 | 12 | 0 | 0 | 48 | 55.0 |
 | 16332 | 12 | 0 | 0 | 32 | 54.8 |
-![scatter_ex12_13_hybrid](../../figures/final/scatter_ex12-13_hybrid.png)
+![scatter_ex12_13_hybrid](../../figures/final/scatter_ex12_13_hybrid.png)
 
 ### Breakdown: ex12-13, sage, BASE+res+cut, resid=hepp, g=phys, norm=perL, seed 0
 
